@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>2027 New Year's Resolution Race · Race Week</title>
+<meta name="description" content="Race week guide for The 2027 New Year's Resolution Race at Bradenton Motorsports Park: schedule, find your parking spot, live updates and sponsors.">
+<meta name="theme-color" content="#0c0a07">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Race Week">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="img/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="img/icon-180.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Barlow:wght@400;500;600;700&family=Cinzel:wght@700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/site.css">
+</head>
+<body>
+
+<div id="alert" class="alert" role="status" hidden></div>
+
+<header class="top">
+  <a class="brand" href="#home" aria-label="Race week home">
+    <span class="brand-kicker">The 2027</span>
+    <span class="brand-name">New Year's Resolution Race</span>
+  </a>
+  <div class="top-right">
+    <span id="sync" class="sync" title="Data status"></span>
+    <button id="staffChip" class="staff-chip" hidden aria-label="Staff mode is on. Sign out">Sign out</button>
+  </div>
+</header>
+
+<main>
+  <!-- HOME -->
+  <section id="view-home" class="view">
+    <div class="hero">
+      <div class="hero-in">
+        <p class="hero-kicker">Five days of bracket racing</p>
+        <h1><span>The 2027</span> New Year's Resolution Race</h1>
+        <p class="hero-where" id="heroWhere">Bradenton Motorsports Park · Dec 27, 2026 – Jan 2, 2027</p>
+        <div class="hero-status" id="heroStatus"></div>
+        <div class="find">
+          <label for="homeFind" class="find-label">Find your parking spot</label>
+          <div class="find-row">
+            <input id="homeFind" type="text" inputmode="search" enterkeyhint="search" placeholder="Your name or car number" autocomplete="off">
+            <button id="homeFindGo" class="btn gold">Find</button>
+          </div>
+          <div id="homeFound" class="found" aria-live="polite"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="wrap">
+      <div id="homeToday"></div>
+      <div id="homeLatest"></div>
+
+      <h2 class="sec">Four $50K races</h2>
+      <div class="fifty" id="fifty"></div>
+
+      <h2 class="sec">Entries &amp; payouts</h2>
+      <div class="cards" id="entries"></div>
+
+      <h2 class="sec">Track rules</h2>
+      <ul class="rules" id="rules"></ul>
+
+      <h2 class="sec">Contact &amp; location</h2>
+      <div class="contact" id="contact"></div>
+
+      <h2 class="sec">Sponsors &amp; partners</h2>
+      <div class="spon-strip" id="sponStrip"></div>
+
+      <details class="flyer">
+        <summary>View the event flyer</summary>
+        <img src="img/flyer.jpg" alt="The 2027 New Year Resolution flyer: four $50K races December 30 to January 2 at Bradenton Motorsports Park" loading="lazy">
+      </details>
+    </div>
+  </section>
+
+  <!-- SCHEDULE -->
+  <section id="view-schedule" class="view" hidden>
+    <div class="wrap">
+      <div class="vhead">
+        <h1>Schedule</h1>
+        <p class="note">Schedule subject to change without notice. Check Updates for changes.</p>
+      </div>
+      <div id="schedule"></div>
+    </div>
+  </section>
+
+  <!-- PARKING -->
+  <section id="view-parking" class="view" hidden>
+    <div class="wrap">
+      <div class="vhead">
+        <h1>Parking</h1>
+        <p class="note">Search your name or car number to see where you're parked.</p>
+      </div>
+      <div class="pbar">
+        <div class="search">
+          <input id="q" type="text" inputmode="search" enterkeyhint="search" placeholder="Name, car # or space (e.g. B-45)" autocomplete="off" aria-label="Search parking">
+          <button id="qx" aria-label="Clear search" hidden>×</button>
+        </div>
+        <div class="seg" role="group" aria-label="Parking view">
+          <button id="pMap" aria-pressed="true">Map</button>
+          <button id="pList" aria-pressed="false">List</button>
+        </div>
+      </div>
+      <div id="found" class="found" aria-live="polite"></div>
+      <div id="chips" class="chips"></div>
+      <div id="pMapView">
+        <div class="mapwrap" id="mapwrap">
+          <div class="zoom"><button id="zOut" aria-label="Zoom out">−</button><button id="zIn" aria-label="Zoom in">+</button><button class="t" id="zFit">Fit</button></div>
+          <div id="svgHost"></div>
+        </div>
+        <p class="note small">Drag to move around. Rows: <b>A</b> by the entrance road (OO–37), <b>B</b> below the track (1–112), <b>G</b> (G1–G27), <b>V</b> vendor spaces (1–39). Grey bands are areas.</p>
+      </div>
+      <div id="pListView" hidden>
+        <label class="toggle"><input type="checkbox" id="showEmpty"> Show empty spaces too</label>
+        <div id="plist"></div>
+      </div>
+      <div class="staff-only staff-tools">
+        <button class="btn line" id="copyPark">Copy parking list as text</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- UPDATES -->
+  <section id="view-updates" class="view" hidden>
+    <div class="wrap">
+      <div class="vhead">
+        <h1>Updates</h1>
+        <p class="note">News from the track during race week. Pull this page down or reopen it to refresh.</p>
+      </div>
+      <div class="staff-only staff-tools">
+        <button class="btn gold" id="newPost">Post an update</button>
+        <button class="btn line" id="editAlert">Set alert banner</button>
+      </div>
+      <div id="updates"></div>
+    </div>
+  </section>
+
+  <!-- SPONSORS -->
+  <section id="view-sponsors" class="view" hidden>
+    <div class="wrap">
+      <div class="vhead">
+        <h1>Sponsors</h1>
+        <p class="note">Thank you to the partners who make race week happen.</p>
+      </div>
+      <div class="staff-only staff-tools"><button class="btn gold" id="newSpon">Add a sponsor</button></div>
+      <div class="spon-grid" id="sponsors"></div>
+      <p class="note" id="sponContact"></p>
+    </div>
+  </section>
+
+  <footer class="foot">
+    <p>Event details: <a href="https://www.racebmp.com" rel="noopener">racebmp.com</a></p>
+    <button id="staffBtn" class="linkbtn">Staff sign in</button>
+  </footer>
+</main>
+
+<nav class="tabs" aria-label="Sections">
+  <a href="#home" data-v="home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>Home</a>
+  <a href="#schedule" data-v="schedule"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Schedule</a>
+  <a href="#parking" data-v="parking"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M10 17V7h3.5a3 3 0 0 1 0 6H10"/></svg>Parking</a>
+  <a href="#updates" data-v="updates"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H8l-4 4z"/></svg>Updates<i id="newDot" hidden></i></a>
+  <a href="#sponsors" data-v="sponsors"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.6 5.6 6 .7-4.5 4.1 1.2 6L12 16.5 6.7 19.4l1.2-6L3.4 9.3l6-.7z"/></svg>Sponsors</a>
+</nav>
+
+<!-- editor dialog -->
+<div class="ov" id="ov" hidden>
+  <form class="sheet" id="ed" role="dialog" aria-modal="true" aria-labelledby="edTitle" novalidate>
+    <h2 id="edTitle"></h2>
+    <p class="where" id="edSub"></p>
+    <div id="edFields"></div>
+    <div class="acts">
+      <button type="submit" class="btn gold grow" id="edSave">Save</button>
+      <button type="button" class="btn line" id="edDel" hidden>Delete</button>
+      <button type="button" class="btn line" id="edCancel">Cancel</button>
+    </div>
+    <p class="where" id="edMeta"></p>
+  </form>
+</div>
+
+<div class="ov" id="txtOv" hidden>
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="txtTitle">
+    <h2 id="txtTitle">Copy as text</h2>
+    <p class="where">Paste this into a text or group chat.</p>
+    <textarea id="txtBox" readonly></textarea>
+    <div class="acts"><button class="btn gold grow" id="txtCopy">Copy</button><button class="btn line" id="txtClose">Close</button></div>
+  </div>
+</div>
+
+<div id="toast" role="status" hidden><span id="tMsg"></span><button id="tUndo" hidden>Undo</button></div>
+
+<script src="js/config.js"></script>
+<script src="js/data.js"></script>
+<script src="js/map.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
